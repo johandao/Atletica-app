@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <title>ATLETICA – Indoor Soccer & Events</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <meta name="theme-color" content="#0f9d58" />
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -49,9 +56,8 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    #langToggle:hover {
-      background: rgba(0,0,0,0.2);
-    }
+    #langToggle:hover { background: rgba(0,0,0,0.2); }
+
     .container {
       max-width: 900px;
       margin: -1.2rem auto 2rem;
@@ -74,6 +80,7 @@
       color: #4b5563;
       margin-bottom: 0.5rem;
     }
+
     .tag {
       display: inline-block;
       padding: 0.25rem 0.6rem;
@@ -85,6 +92,7 @@
       color: #047857;
       font-weight: 600;
     }
+
     .buttons-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -103,29 +111,17 @@
       font-weight: 600;
       text-decoration: none;
       text-align: center;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+      transition: 0.1s ease;
       background: #111827;
       color: white;
-    }
-    .btn-outline {
-      background: white;
-      color: #111827;
-      border: 1px solid #d1d5db;
     }
     .btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     }
-    form {
-      margin-top: 0.3rem;
-      display: grid;
-      gap: 0.6rem;
-    }
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #374151;
-    }
+
+    form { display: grid; gap: 0.6rem; margin-top: 0.3rem; }
+
     input, select, textarea {
       width: 100%;
       padding: 0.55rem 0.6rem;
@@ -133,22 +129,26 @@
       border: 1px solid #d1d5db;
       font-size: 0.85rem;
     }
+
     textarea { min-height: 80px; resize: vertical; }
-    .small {
-      font-size: 0.75rem;
-      color: #6b7280;
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.5rem;
     }
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      max-height: 180px;
+    }
+
     footer {
       text-align: center;
       font-size: 0.78rem;
       color: #9ca3af;
       padding: 1rem;
-    }
-    @media (max-width: 600px) {
-      header h1 { font-size: 1.3rem; }
-      .buttons-grid { grid-template-columns: 1fr; }
-      .header-top { flex-direction: column; align-items: flex-start; }
-      #langToggle { align-self: flex-end; }
     }
   </style>
 </head>
@@ -158,8 +158,10 @@
   <div class="header-inner">
     <div class="header-top">
       <div>
-        <h1 id="titleBrand">ATLETICA</h1>
-        <p id="headerSubtitle">Indoor Soccer · Parties · Zumba · Soccer School · Sport Shop</p>
+        <h1>ATLETICA</h1>
+        <p id="headerSubtitle">
+          Indoor Soccer · Parties · Zumba · Soccer School · Sport Shop
+        </p>
       </div>
       <button id="langToggle">ESPAÑOL</button>
     </div>
@@ -168,10 +170,266 @@
 
 <main class="container">
 
-  <!-- Quick actions -->
+  <!-- Quick Actions -->
   <section class="card">
     <h2 id="quickQuestion">What would you like to book?</h2>
+
     <div class="buttons-grid">
-      <button class="btn" id="btnField" onclick="setService('Indoor Soccer Field')">Book a Field</button>
-      <button class="btn" id="btnParty" onclick="setService('Party / Event Space')">Party / Events</button>
-      <button class="btn
+      <button class="btn" onclick="setService('Indoor Soccer Field')" id="btnField">Book a Field</button>
+      <button class="btn" onclick="setService('Party / Event Space')" id="btnParty">Party / Events</button>
+      <button class="btn" onclick="setService('Zumba Space')" id="btnZumba">Zumba Space</button>
+      <button class="btn" onclick="setService('Personal Training')" id="btnPersonal">Personal Training</button>
+      <button class="btn" onclick="setService('Soccer School / Kids Training')" id="btnSchool">Soccer School</button>
+    </div>
+
+    <p class="small" id="quickNote">
+      Choose an option or scroll down to fill out the reservation form.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section class="card">
+    <h2 id="servicesTitle">Our Services</h2>
+    <p id="servicesText">
+      Climate-controlled indoor field and multi-use spaces for sports, parties, kids training, fitness and more.
+    </p>
+
+    <div style="margin-top:0.6rem;">
+      <span class="tag" id="tagField">Indoor Soccer Field</span>
+      <span class="tag" id="tagParties">Birthday Parties</span>
+      <span class="tag" id="tagEvents">Events</span>
+      <span class="tag" id="tagZumba">Zumba & Fitness</span>
+      <span class="tag" id="tagPersonal">Personal Training</span>
+      <span class="tag" id="tagSchool">Soccer School</span>
+      <span class="tag" id="tagShop">Sport Shop</span>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="card">
+    <h2 id="galleryTitle">Gallery</h2>
+    <p id="galleryText">Some photos of our facility.</p>
+
+    <div class="gallery">
+      <img src="cancha.jpg">
+      <img src="fiesta.jpg">
+      <img src="zumba.jpg">
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="card">
+    <h2 id="reservationTitle">Reservation Request</h2>
+    <p id="reservationNote">Fill this form and we will contact you shortly.</p>
+
+    <form id="bookingForm" onsubmit="handleSubmit(event)">
+      <label id="lblService">Service</label>
+      <select id="service" required>
+        <option value="" id="optSelectService">Select a service</option>
+        <option value="Indoor Soccer Field" id="optField">Indoor Soccer Field</option>
+        <option value="Party / Event Space" id="optParty">Party / Event Space</option>
+        <option value="Zumba Space" id="optZumba">Zumba Space</option>
+        <option value="Personal Training" id="optPersonal">Personal Training</option>
+        <option value="Soccer School / Kids Training" id="optSchool">Soccer School / Kids Training</option>
+      </select>
+
+      <label id="lblDate">Preferred Date</label>
+      <input type="date" id="date" required>
+
+      <label id="lblTime">Preferred Time</label>
+      <input type="time" id="time" required>
+
+      <label id="lblDuration">Duration (hours)</label>
+      <input type="number" id="duration" min="1" max="10" step="0.5" required>
+
+      <label id="lblName">Full Name</label>
+      <input type="text" id="name" placeholder="Your name" required>
+
+      <label id="lblEmail">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+
+      <label id="lblPhone">Phone / WhatsApp</label>
+      <input type="tel" id="phone" placeholder="+1 786 000 0000" required>
+
+      <label id="lblNotes">Comments</label>
+      <textarea id="notes" placeholder="Details (number of people, event type, etc.)"></textarea>
+
+      <button class="btn" id="btnSubmit">Send Reservation Request</button>
+      <p id="statusMessage" class="small"></p>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section class="card">
+    <h2 id="contactTitle">Contact & Location</h2>
+    <p><strong id="lblAddressStrong">Address:</strong> 12123 SW 114 PL, Miami FL 33176</p>
+    <p><strong id="lblPhoneStrong">Phone:</strong> 786-578-8948</p>
+    <p><strong id="lblEmailStrong">Email:</strong> atletica.usa@gmail.com</p>
+    <p><strong id="lblInstagramStrong">Instagram:</strong> @atletica2025</p>
+
+    <a class="btn btn-outline" id="btnMaps" href="https://maps.app.goo.gl" target="_blank">
+      Open in Google Maps
+    </a>
+  </section>
+
+</main>
+
+<footer id="footerText">
+  ATLETICA · Indoor Soccer & Events · Miami, FL
+</footer>
+
+<script>
+  let currentLang = "en";
+
+  const FORMSPREE_URL = "https://formspree.io/f/XXXXXXXX";
+
+  function setService(serviceName) {
+    document.getElementById("service").value = serviceName;
+    document.getElementById("bookingForm").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const status = document.getElementById("statusMessage");
+
+    const data = {
+      service: service.value,
+      date: date.value,
+      time: time.value,
+      duration: duration.value,
+      name: name.value,
+      email: email.value,
+      phone: phone.value,
+      notes: notes.value,
+    };
+
+    if (FORMSPREE_URL.includes("XXXXXXXX")) {
+      status.textContent = "Message sent (test mode).";
+      event.target.reset();
+      return;
+    }
+
+    const res = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    status.textContent = res.ok ? "Thank you! We will contact you soon." : "Error sending form.";
+    event.target.reset();
+  }
+</script>
+
+<script>
+  const translations = {
+    en: {
+      headerSubtitle: "Indoor Soccer · Parties · Zumba · Soccer School · Sport Shop",
+      quickQuestion: "What would you like to book?",
+      quickNote: "Choose an option or scroll down to fill out the reservation form.",
+      servicesTitle: "Our Services",
+      servicesText: "Climate-controlled indoor field and multi-use spaces for sports, parties, kids training, fitness and more.",
+      galleryTitle: "Gallery",
+      galleryText: "Some photos of our facility.",
+      reservationTitle: "Reservation Request",
+      reservationNote: "Fill this form and we will contact you shortly.",
+      lblService: "Service",
+      optSelectService: "Select a service",
+      lblDate: "Preferred Date",
+      lblTime: "Preferred Time",
+      lblDuration: "Duration (hours)",
+      lblName: "Full Name",
+      lblEmail: "Email",
+      lblPhone: "Phone / WhatsApp",
+      lblNotes: "Comments",
+      btnSubmit: "Send Reservation Request",
+      contactTitle: "Contact & Location",
+      lblAddressStrong: "Address:",
+      lblPhoneStrong: "Phone:",
+      lblEmailStrong: "Email:",
+      lblInstagramStrong: "Instagram:",
+      btnMaps: "Open in Google Maps",
+      footerText: "ATLETICA · Indoor Soccer & Events · Miami, FL",
+      langToggle: "ESPAÑOL",
+    },
+    es: {
+      headerSubtitle: "Fútbol Indoor · Fiestas · Zumba · Escuela de Fútbol · Tienda Deportiva",
+      quickQuestion: "¿Qué te gustaría reservar?",
+      quickNote: "Elige una opción o baja para llenar el formulario.",
+      servicesTitle: "Nuestros Servicios",
+      servicesText: "Cancha con aire acondicionado y espacios para fiestas, fútbol, zumba, entrenamientos y más.",
+      galleryTitle: "Galería",
+      galleryText: "Algunas fotos del lugar.",
+      reservationTitle: "Solicitud de Reserva",
+      reservationNote: "Llena este formulario y nos pondremos en contacto.",
+      lblService: "Servicio",
+      optSelectService: "Selecciona un servicio",
+      lblDate: "Fecha Preferida",
+      lblTime: "Hora Preferida",
+      lblDuration: "Duración (horas)",
+      lblName: "Nombre Completo",
+      lblEmail: "Correo Electrónico",
+      lblPhone: "Teléfono / WhatsApp",
+      lblNotes: "Comentarios",
+      btnSubmit: "Enviar Solicitud",
+      contactTitle: "Contacto y Ubicación",
+      lblAddressStrong: "Dirección:",
+      lblPhoneStrong: "Teléfono:",
+      lblEmailStrong: "Correo:",
+      lblInstagramStrong: "Instagram:",
+      btnMaps: "Abrir en Google Maps",
+      footerText: "ATLETICA · Fútbol Indoor & Eventos · Miami, FL",
+      langToggle: "ENGLISH",
+    },
+  };
+
+  function applyTranslations() {
+    const t = translations[currentLang];
+
+    document.getElementById("headerSubtitle").textContent = t.headerSubtitle;
+    document.getElementById("quickQuestion").textContent = t.quickQuestion;
+    document.getElementById("quickNote").textContent = t.quickNote;
+
+    document.getElementById("servicesTitle").textContent = t.servicesTitle;
+    document.getElementById("servicesText").textContent = t.servicesText;
+
+    document.getElementById("galleryTitle").textContent = t.galleryTitle;
+    document.getElementById("galleryText").textContent = t.galleryText;
+
+    document.getElementById("reservationTitle").textContent = t.reservationTitle;
+    document.getElementById("reservationNote").textContent = t.reservationNote;
+
+    document.getElementById("lblService").textContent = t.lblService;
+    document.getElementById("optSelectService").textContent = t.optSelectService;
+
+    document.getElementById("lblDate").textContent = t.lblDate;
+    document.getElementById("lblTime").textContent = t.lblTime;
+    document.getElementById("lblDuration").textContent = t.lblDuration;
+    document.getElementById("lblName").textContent = t.lblName;
+    document.getElementById("lblEmail").textContent = t.lblEmail;
+    document.getElementById("lblPhone").textContent = t.lblPhone;
+    document.getElementById("lblNotes").textContent = t.lblNotes;
+
+    document.getElementById("btnSubmit").textContent = t.btnSubmit;
+
+    document.getElementById("contactTitle").textContent = t.contactTitle;
+    document.getElementById("lblAddressStrong").textContent = t.lblAddressStrong;
+    document.getElementById("lblPhoneStrong").textContent = t.lblPhoneStrong;
+    document.getElementById("lblEmailStrong").textContent = t.lblEmailStrong;
+    document.getElementById("lblInstagramStrong").textContent = t.lblInstagramStrong;
+
+    document.getElementById("btnMaps").textContent = t.btnMaps;
+    document.getElementById("footerText").textContent = t.footerText;
+
+    document.getElementById("langToggle").textContent = t.langToggle;
+  }
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "es" : "en";
+    applyTranslations();
+  });
+
+  applyTranslations();
+</script>
+
+</body>
+</html>
